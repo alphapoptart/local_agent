@@ -23,53 +23,72 @@ APP_HTML = r"""<!doctype html>
   <meta name="color-scheme" content="dark">
   <title>Local Agent</title>
   <style>
-    :root{--bg:#090d14;--panel:#111824;--panel2:#172130;--line:#263349;--text:#eef4ff;
-      --muted:#95a7bf;--accent:#76e4c4;--blue:#77a8ff;--warn:#ffc977;--shadow:0 24px 70px #0008}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% -10%,#18364a 0,
-      transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif}
-    button,textarea{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:280px 1fr}
-    aside{border-right:1px solid var(--line);background:#0c121cdd;padding:26px 20px;display:flex;
-      flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;
-      border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--blue));box-shadow:0 8px 30px #76e4c444}
-    h1{font-size:18px;margin:0}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-    .status{display:flex;align-items:center;gap:8px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;
-      background:var(--accent);box-shadow:0 0 14px var(--accent)}.card{background:var(--panel);border:1px solid var(--line);
-      border-radius:16px;padding:16px}.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;
-      color:var(--muted);margin:0 0 12px}.facts{display:grid;gap:10px}.fact{display:flex;justify-content:space-between;
-      gap:12px}.fact span:last-child{color:var(--muted);text-align:right}.safe{color:var(--accent)!important}
-    .side-list{display:grid;gap:8px;color:var(--muted)}.side-list div{padding:8px 10px;border-radius:9px;
-      background:#ffffff05}.spacer{flex:1}.small{font-size:12px;color:var(--muted)}
-    main{min-width:0;display:flex;flex-direction:column;max-height:100vh}.top{padding:24px 34px;border-bottom:1px solid var(--line);
-      display:flex;justify-content:space-between;align-items:center;background:#090d1499;backdrop-filter:blur(16px)}
-    .top h2{font-size:16px;margin:0}.badge{border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--muted);
-      font-size:12px}.top-actions{display:flex;gap:9px;align-items:center}.ghost{border:1px solid var(--line);background:var(--panel);
-      color:var(--muted);border-radius:10px;padding:7px 11px;cursor:pointer}.ghost:hover{color:var(--text);border-color:#76e4c477}
-    .chat{flex:1;overflow:auto;padding:34px;display:flex;flex-direction:column;gap:18px}
-    .welcome{max-width:720px;margin:auto;text-align:center;padding:32px}.welcome h3{font-size:32px;line-height:1.15;margin:0 0 14px}
-    .welcome p{color:var(--muted);margin:0 auto 24px;max-width:590px}.suggestions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-    .suggestion{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;
-      cursor:pointer;text-align:left}.suggestion:hover{border-color:#76e4c477;transform:translateY(-1px)}
-    .message{max-width:780px;width:fit-content;border:1px solid var(--line);border-radius:18px;padding:14px 16px;
-      white-space:pre-wrap;box-shadow:0 10px 24px #0002}.user{align-self:flex-end;background:#1b3154}.assistant{background:var(--panel)}
-    .meta{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
-    .activity{align-self:flex-start;color:var(--muted);font-size:13px;padding:0 8px}.composer{padding:18px 34px 28px;
-      background:linear-gradient(transparent,#090d14 24%)}.compose-box{max-width:900px;margin:auto;background:var(--panel);
-      border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;gap:12px;box-shadow:var(--shadow)}
-    textarea{flex:1;resize:none;min-height:48px;max-height:150px;background:transparent;border:0;outline:0;color:var(--text);
-      padding:12px}.send{align-self:flex-end;border:0;background:linear-gradient(135deg,var(--accent),#5ab8ef);color:#07131a;
-      font-weight:750;border-radius:13px;padding:12px 18px;cursor:pointer}.send:disabled{opacity:.45;cursor:wait}
-    .trace{margin:0 34px 8px;border:1px solid var(--line);background:#0d141f;border-radius:14px;padding:12px 14px;
-      max-height:150px;overflow:auto}.trace-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;
-      text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}.trace-item{display:flex;gap:10px;padding:7px 0;border-top:1px solid #ffffff09;
-      font:12px/1.4 ui-monospace,SFMono-Regular,monospace}.trace-item strong{color:var(--accent)}
-    @media(max-width:800px){.shell{grid-template-columns:1fr}aside{display:none}.top,.chat{padding-left:20px;padding-right:20px}
-      .composer{padding:14px}.suggestions{grid-template-columns:1fr}.welcome h3{font-size:26px}}
+    :root{
+      color-scheme:dark;--bg:#141615;--rail:#191c1a;--panel:#202420;--panel2:#252b25;
+      --line:#373f37;--text:#eef2e8;--muted:#adb9ad;--accent:#cbe989;--blue:#9bd6c3;--warn:#ffca8d
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}
+    button,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.45;cursor:default}
+    button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    .shell{height:100dvh;display:grid;grid-template-columns:264px minmax(0,1fr);overflow:hidden}
+    aside{border-right:1px solid var(--line);background:var(--rail);padding:25px 19px;overflow:auto;display:flex;flex-direction:column;gap:16px}
+    .brand,.status,.top-actions,.compose-box,.trace-head{display:flex;align-items:center;gap:10px}
+    .brand{margin-bottom:4px}.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#1d2817;font:700 15px ui-monospace,monospace}
+    h1,h2,h3,p{margin:0}.brand h1{font-size:17px}.eyebrow,.meta,.trace-head,.card h2{font:650 11px/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+    .eyebrow{color:var(--accent)}
+    .status,.small,.hint{color:var(--muted);font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+    .card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel)}
+    .card h2{color:var(--muted);margin-bottom:7px}
+    .facts,.side-list{display:grid;gap:5px}.fact{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+    .fact span:last-child{color:var(--muted);text-align:right;overflow-wrap:anywhere}.safe{color:var(--accent)!important}
+    .side-list{color:var(--text);overflow-wrap:anywhere;font-size:13px}.side-list div{padding:5px 6px;background:var(--rail);border-radius:6px}
+    .spacer{flex:1}.rail-note{border-top:1px solid var(--line);padding-top:12px}
+    main{display:flex;flex-direction:column;min-width:0;min-height:0}
+    .top{padding:17px clamp(18px,4vw,54px);display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);background:var(--rail)}
+    .top h2{font-size:21px;line-height:1.2}
+    .top-actions{justify-content:flex-end;flex-wrap:wrap}
+    .badge,.ghost{border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:12px}
+    .badge{color:var(--accent);font:650 11px/1.5 ui-monospace,monospace}
+    .ghost{background:var(--panel);color:var(--text)}
+    .ghost:not(:disabled):hover,.suggestion:hover{border-color:var(--blue);background:var(--panel2)}
+    .chat{flex:1;min-height:0;overflow:auto;padding:33px clamp(18px,6vw,86px);display:flex;flex-direction:column;gap:15px}
+    .welcome{margin:auto 0;width:min(100%,700px);align-self:center}
+    .welcome h3{font-size:clamp(31px,5vw,58px);line-height:1.01;letter-spacing:-.055em;margin:11px 0 15px;font-weight:660}
+    .welcome p{font-size:16px;color:var(--muted);max-width:52ch;margin-bottom:24px}
+    .suggestions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .suggestion{display:grid;gap:7px;padding:12px;text-align:left;color:var(--text);font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    .suggestion strong{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+    .message{width:fit-content;max-width:min(100%,780px);overflow-wrap:anywhere;white-space:pre-wrap;padding:12px 17px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+    .user{align-self:flex-end;background:#303927}.meta{color:var(--muted);margin-bottom:5px}.activity{color:var(--muted)}
+    .composer{padding:12px clamp(18px,6vw,86px) 18px;background:var(--bg)}
+    .compose-box{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:9px;gap:8px;align-items:flex-end}
+    .compose-box:focus-within{border-color:var(--blue)}
+    textarea{flex:1;min-width:0;min-height:45px;max-height:145px;resize:vertical;color:var(--text);padding:11px 10px;background:transparent;border:0}
+    .send{border:0;background:var(--accent);color:#18230f;font-weight:720;border-radius:9px;padding:11px 16px}
+    .hint{margin-top:5px}.trace,.status-banner{margin:8px clamp(18px,6vw,86px);border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 14px}
+    .trace{max-height:145px;overflow:auto}.trace-head{justify-content:space-between;color:var(--muted)}
+    .trace-item{overflow-wrap:anywhere;font:12px/1.4 ui-monospace,monospace;padding-top:6px}.trace-item strong{color:var(--accent);margin-right:8px}
+    .status-banner{color:var(--warn)}.mobile-details{display:none}
+    @media(max-width:800px){
+      .shell{height:auto;min-height:100dvh;grid-template-columns:1fr;overflow:visible}aside{display:none}
+      main{min-height:100dvh}.top{align-items:flex-start;padding:14px 16px}.top h2{font-size:18px}
+      .top-actions{gap:6px}.top-actions .badge{display:none}.ghost{padding:7px 8px}
+      .mobile-details{display:block;margin:8px 16px;color:var(--muted);border-bottom:1px solid var(--line)}
+      .mobile-details summary{cursor:pointer;padding:7px 0}.mobile-details div{overflow-wrap:anywhere;padding:0 0 10px}
+      .chat{padding:21px 16px;overflow:visible;min-height:180px}.welcome h3{font-size:36px}
+      .suggestions{grid-template-columns:1fr}.suggestion{grid-template-columns:75px 1fr;align-items:center}
+      .composer{padding:10px 16px 14px;position:sticky;bottom:0}
+      .status-banner,.trace{margin-left:16px;margin-right:16px}
+    }
   </style>
 </head>
 <body>
 <div class="shell">
   <aside>
-    <div class="brand"><div class="mark"></div><div><div class="eyebrow">Private by design</div><h1>Local Agent</h1></div></div>
+    <div class="brand"><div class="mark" aria-hidden="true">&gt;_</div><div><div class="eyebrow">Local workbench</div><h1>Local Agent</h1></div></div>
     <div class="status"><span class="dot"></span><span id="statusText">Starting…</span></div>
     <section class="card"><h2>Runtime</h2><div class="facts">
       <div class="fact"><span>Backend</span><span id="backend">—</span></div>
@@ -82,25 +101,27 @@ APP_HTML = r"""<!doctype html>
     <section class="card"><h2>Memory</h2><div id="memory" class="side-list"><div>No saved facts</div></div></section>
     <section class="card"><h2>Projects</h2><div id="projects" class="side-list"><div>No projects yet</div></div></section>
     <section class="card"><h2>Workspace</h2><div id="workspace" class="side-list"><div>No generated files</div></div></section>
-    <div class="spacer"></div><div class="small">Files stay inside the managed workspace. The server listens only on this computer.</div>
+    <div class="spacer"></div><div class="small rail-note">This interface runs on your computer. Some tools can make network requests.</div>
   </aside>
   <main>
-    <header class="top"><div><div class="eyebrow">Agent workbench</div><h2>Conversation</h2></div>
-      <div class="top-actions"><span class="badge">Local session</span><button id="clear" class="ghost">New session</button></div></header>
-    <section id="chat" class="chat">
-      <div id="welcome" class="welcome"><h3>What should we work on?</h3>
-        <p>Test the tool loop, persistent memory, project tracking, and safety controls without sending your conversation to a hosted model.</p>
+    <header class="top"><div><div class="eyebrow">Local Agent</div><h2>Conversation</h2></div>
+      <div class="top-actions"><span id="modeBadge" class="badge">Starting…</span><button id="exportChat" class="ghost" disabled>Save transcript</button><button id="clear" class="ghost">New session</button></div></header>
+    <div id="connectionNotice" class="status-banner" role="status" hidden></div>
+    <details class="mobile-details"><summary>Workbench details</summary><div id="mobileDetails"></div></details>
+    <section id="chat" class="chat" role="log" aria-label="Conversation">
+      <div id="welcome" class="welcome"><div class="eyebrow">Start here</div><h3>A workspace for your local agent.</h3>
+        <p>Save a fact, start a project, or try a tool. In offline demo mode, you can explore the workbench without installing a model.</p>
         <div class="suggestions">
-          <button class="suggestion">Remember my preferred language is Python</button>
-          <button class="suggestion">Create a project called portfolio_demo</button>
-          <button class="suggestion">Run code that prints 42</button>
+          <button class="suggestion" aria-label="Remember my preferred language is Python" data-prompt="Remember my preferred language is Python"><strong>Memory</strong>Remember my preferred language is Python</button>
+          <button class="suggestion" aria-label="Create a project called portfolio_demo" data-prompt="Create a project called portfolio_demo"><strong>Projects</strong>Create a project called portfolio_demo</button>
+          <button class="suggestion" aria-label="Run code that prints 42" data-prompt="Run code that prints 42"><strong>Tool demo</strong>Run code that prints 42</button>
         </div>
       </div>
     </section>
     <section id="trace" class="trace" hidden><div class="trace-head"><span>Tool activity</span><span id="traceCount"></span></div>
       <div id="traceItems"></div></section>
-    <footer class="composer"><div class="compose-box"><textarea id="input" rows="1" placeholder="Message Local Agent…"></textarea>
-      <button id="send" class="send">Send</button></div></footer>
+    <footer class="composer"><div class="compose-box"><textarea id="input" aria-label="Message Local Agent" rows="1" placeholder="Message Local Agent…"></textarea>
+      <button id="send" class="send">Send</button></div><p class="hint">Enter to send · Shift+Enter for a new line</p></footer>
   </main>
 </div>
 <script>
@@ -108,29 +129,66 @@ const chat=document.querySelector('#chat'),input=document.querySelector('#input'
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function message(role,text){document.querySelector('#welcome')?.remove();const el=document.createElement('div');
   el.className='message '+role;el.innerHTML=`<div class="meta">${role==='user'?'You':'Local Agent'}</div>${esc(text)}`;
-  chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
+  chat.appendChild(el);chat.scrollTop=chat.scrollHeight;exportChat.disabled=false}
+const welcome=chat.firstElementChild.cloneNode(true),clear=document.querySelector('#clear'),exportChat=document.querySelector('#exportChat');
+const notice=document.querySelector('#connectionNotice');
+function setNotice(text){notice.textContent=text;notice.hidden=!text}
 function duration(s){if(s<60)return s+'s';const m=Math.floor(s/60);return m<60?m+'m':Math.floor(m/60)+'h '+m%60+'m'}
 function bytes(n){return n<1024?n+' B':(n/1024).toFixed(1)+' KB'}
-async function refresh(){const r=await fetch('/api/status'),s=await r.json();
+async function refresh(){const s=await request('/api/status');
+  document.querySelector('#modeBadge').textContent=s.backend==='mock'?'Offline demo':'Local model';
+  document.querySelector('#mobileDetails').textContent=
+    (s.backend==='mock'?'Offline demo':s.backend+' · '+s.model)+' · Execution '+(s.execution?'enabled':'off')+
+    ' · '+s.memory.length+' saved facts · '+s.projects.length+' projects · '+s.workspace.length+' files';
   document.querySelector('#statusText').textContent=s.ready?'Ready':'Unavailable';document.querySelector('#backend').textContent=s.backend;
-  document.querySelector('#model').textContent=s.model;document.querySelector('#execution').textContent=s.execution?'Enabled':'Safely disabled';
+  document.querySelector('#model').textContent=s.backend==='mock'?'No model required':s.model;document.querySelector('#execution').textContent=s.execution?'Enabled':'Safely disabled';
   document.querySelector('#tools').textContent=s.tools;document.querySelector('#messageCount').textContent=s.messages+' messages';
   document.querySelector('#uptime').textContent=duration(s.uptime_seconds);
-  const mem=document.querySelector('#memory');mem.innerHTML=s.memory.length?s.memory.map(([k,v])=>`<div>${esc(k)}: ${esc(v)}</div>`).join(''):'<div>No saved facts</div>';
+  const mem=document.querySelector('#memory');mem.innerHTML=s.memory.length?s.memory.map(([k,v])=>`<div>${esc(k)}: ${esc(typeof v==='string'?v:JSON.stringify(v))}</div>`).join(''):'<div>No saved facts</div>';
   const projects=document.querySelector('#projects');projects.innerHTML=s.projects.length?s.projects.map(p=>`<div>${esc(p)}</div>`).join(''):'<div>No projects yet</div>';
   const workspace=document.querySelector('#workspace');workspace.innerHTML=s.workspace.length?s.workspace.map(f=>`<div>${esc(f.path)} <span class="small">${bytes(f.size)}</span></div>`).join(''):'<div>No generated files</div>'}
 function showTrace(items){const trace=document.querySelector('#trace'),box=document.querySelector('#traceItems');
   if(!items?.length){trace.hidden=true;return}trace.hidden=false;document.querySelector('#traceCount').textContent=items.length+' events';
   box.innerHTML=items.map(i=>`<div class="trace-item"><strong>${esc(i.kind)}</strong><span>${esc(i.name)} · ${esc(JSON.stringify(i.detail))}</span></div>`).join('')}
-async function submit(text=input.value.trim()){if(!text||send.disabled)return;input.value='';message('user',text);send.disabled=true;
+async function submit(text=input.value.trim()){if(!text||send.disabled)return;input.value='';message('user',text);send.disabled=clear.disabled=true;
   const act=document.createElement('div');act.className='activity';act.textContent='Thinking locally…';chat.appendChild(act);
-  try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
-    const data=await r.json();act.remove();if(!r.ok)throw new Error(data.error||'Request failed');message('assistant',data.reply);showTrace(data.activity);await refresh()}
-  catch(e){act.remove();message('assistant','I could not complete that request: '+e.message)}finally{send.disabled=false;input.focus()}}
-send.addEventListener('click',()=>submit());input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
-document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>submit(b.textContent)));refresh();input.focus();
-document.querySelector('#clear').addEventListener('click',async()=>{await fetch('/api/session/clear',{method:'POST'});chat.innerHTML='<div id="welcome" class="welcome"><h3>New local session</h3><p>Conversation context cleared. Persistent memory and projects remain available.</p></div>';showTrace([]);await refresh();input.focus()});
-setInterval(refresh,10000);
+  try{const data=await request('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+    act.remove();message('assistant',data.reply);showTrace(data.activity);void updateStatus()}
+  catch(e){act.remove();if(!input.value)input.value=text;message('assistant','I could not complete that request: '+e.message)}
+  finally{send.disabled=clear.disabled=false;input.focus()}}
+async function request(path,options){
+  const r=await fetch(path,options),data=await r.json();
+  if(!r.ok)throw new Error(data.error||'Request failed');return data}
+async function updateStatus(){
+  try{await refresh();setNotice('')}
+  catch{setNotice('Cannot reach the local workbench. Check that the server is running.')}}
+send.addEventListener('click',()=>submit());input.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}});
+chat.addEventListener('click',e=>{const b=e.target.closest('.suggestion');if(b)submit(b.dataset.prompt)});
+clear.addEventListener('click',async()=>{
+  if(clear.disabled)return;
+  send.disabled=clear.disabled=true;
+  try{await request('/api/session/clear',{method:'POST'});chat.replaceChildren(welcome.cloneNode(true));exportChat.disabled=true;showTrace([]);await updateStatus()}
+  catch{setNotice('Could not start a new session. Your conversation was left on screen.')}
+  finally{send.disabled=clear.disabled=false;input.focus()}});
+exportChat.addEventListener('click',async()=>{
+  exportChat.disabled=true;
+  try{
+    const {history}=await request('/api/session');
+    if(!history.length){setNotice('There is no conversation to save yet.');return}
+    const text=history.map(m=>(m.role==='user'?'You':'Local Agent')+': '+m.text).join('\n\n');
+    const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+    const link=document.createElement('a');link.href=url;link.download='local-agent-transcript.txt';
+    link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+  }catch{setNotice('Could not save the transcript. Your session is still open.')}
+  finally{exportChat.disabled=!chat.querySelector('.message')}
+});
+async function start(){
+  send.disabled=clear.disabled=true;
+  try{const {history}=await request('/api/session');history.forEach(m=>message(m.role,m.text))}
+  catch{setNotice('Could not load the current conversation.')}
+  finally{send.disabled=clear.disabled=false;input.focus()}}
+void start();void updateStatus();setInterval(updateStatus,10000);
 </script>
 </body></html>"""
 
