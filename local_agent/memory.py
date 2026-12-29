@@ -57,16 +57,20 @@ class Memory:
         row = self._conn.execute("SELECT value FROM kv WHERE key=?", (key,)).fetchone()
         if row is None:
             return default
-        try:
-            return json.loads(row["value"])
-        except json.JSONDecodeError:
-            return row["value"]
+        return self._decode(row["value"])
 
     def all_kv(self) -> dict:
         return {
-            r["key"]: (lambda v: (json.loads(v) if v.startswith(("{", "[")) else v))(r["value"])
+            r["key"]: self._decode(r["value"])
             for r in self._conn.execute("SELECT key, value FROM kv")
         }
+
+    @staticmethod
+    def _decode(value: str):
+        try:
+            return json.loads(value)
+        except json.JSONDecodeError:
+            return value
 
     # ---- conversation history ----
     def log(self, role: str, content: str) -> None:
